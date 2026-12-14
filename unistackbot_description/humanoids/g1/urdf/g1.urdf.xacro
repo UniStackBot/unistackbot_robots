@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="g1">
+    <xacro:arg name="use_ros2_control" default="false"/>
+    <xacro:arg name="use_world" default="true"/>
+    <xacro:arg name="use_gazebo" default="false"/>
+    <xacro:arg name="headless" default="true"/>
+
+    <xacro:include filename="g1_macro.xacro"/>
+    <xacro:include filename="g1.ros2_control.xacro"/>
+    <xacro:g1_model/>
+
+    <xacro:if value="$(arg use_world)">
+        <link name="world"/>
+        <joint name="g1_world" type="fixed">
+            <parent link="world"/>
+            <child link="pelvis"/>
+            <origin xyz="0 0 0.90"/>
+        </joint>
+    </xacro:if>
+    <xacro:if value="$(arg use_ros2_control)">
+        <xacro:g1_ros2_control use_gazebo="$(arg use_gazebo)" headless="$(arg headless)"/>
+    </xacro:if>
+</robot>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- A single hardware system for all 29 axes. -->
+    <xacro:macro name="g1_ros2_control" params="use_gazebo:=false headless:=true">
+        <ros2_control name="g1" type="system">
+            <hardware>
+                <xacro:if value="${use_gazebo == 'ign'}">
+                    <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+                </xacro:if>
+                <xacro:if value="${use_gazebo == 'mujoco'}">
+                    <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
+                    <param name="mujoco_model">$(find unistackbot_description)/humanoids/g1/mujoco/g1.xml</param>
+                    <param name="sim_speed_factor">1.0</param>
+                    <!-- 插件读取小写布尔字符串。 -->
+                    <param name="headless">${'true' if headless in [True, 'true'] else 'false'}</param>
+                </xacro:if>
+                <xacro:unless value="${use_gazebo in ['ign', 'mujoco']}">
+                    <plugin>unistackbot_sim_control/SimControlHardware</plugin>
+                    <param name="backend">kinematic</param>
+                </xacro:unless>
+            </hardware>
+            <xacro:macro name="g1_joint" params="name lo hi vmax">
+                <joint name="${name}">
+                    <command_interface name="position"/>
+                    <state_interface name="position"/>
+                    <state_interface name="velocity"/>
+                    <state_interface name="effort"/>
+                    <param name="min">${lo}</param>
+                    <param name="max">${hi}</param>
+                    <param name="max_velocity">${vmax}</param>
+                </joint>
+            </xacro:macro>
+            <xacro:g1_joint name="left_hip_pitch_joint" lo="-2.5307" hi="2.8798" vmax="32"/>
+            <xacro:g1_joint name="left_hip_roll_joint" lo="-0.5236" hi="2.9671" vmax="32"/>
+            <xacro:g1_joint name="left_hip_yaw_joint" lo="-2.7576" hi="2.7576" vmax="32"/>
+            <xacro:g1_joint name="left_knee_joint" lo="-0.087267" hi="2.8798" vmax="20"/>
+            <xacro:g1_joint name="left_ankle_pitch_joint" lo="-0.87267" hi="0.5236" vmax="30"/>
+            <xacro:g1_joint name="left_ankle_roll_joint" lo="-0.2618" hi="0.2618" vmax="30"/>
+            <xacro:g1_joint name="right_hip_pitch_joint" lo="-2.5307" hi="2.8798" vmax="32"/>
+            <xacro:g1_joint name="right_hip_roll_joint" lo="-2.9671" hi="0.5236" vmax="32"/>
+            <xacro:g1_joint name="right_hip_yaw_joint" lo="-2.7576" hi="2.7576" vmax="32"/>
+            <xacro:g1_joint name="right_knee_joint" lo="-0.087267" hi="2.8798" vmax="20"/>
+            <xacro:g1_joint name="right_ankle_pitch_joint" lo="-0.87267" hi="0.5236" vmax="30"/>
+            <xacro:g1_joint name="right_ankle_roll_joint" lo="-0.2618" hi="0.2618" vmax="30"/>
+            <xacro:g1_joint name="waist_yaw_joint" lo="-2.618" hi="2.618" vmax="32"/>
+            <xacro:g1_joint name="waist_roll_joint" lo="-0.52" hi="0.52" vmax="30"/>
+            <xacro:g1_joint name="waist_pitch_joint" lo="-0.52" hi="0.52" vmax="30"/>
+            <xacro:g1_joint name="left_shoulder_pitch_joint" lo="-3.0892" hi="2.6704" vmax="37"/>
+            <xacro:g1_joint name="left_shoulder_roll_joint" lo="-1.5882" hi="2.2515" vmax="37"/>
+            <xacro:g1_joint name="left_shoulder_yaw_joint" lo="-2.618" hi="2.618" vmax="37"/>
+            <xacro:g1_joint name="left_elbow_joint" lo="-1.0472" hi="2.0944" vmax="37"/>
+            <xacro:g1_joint name="left_wrist_roll_joint" lo="-1.972222054" hi="1.972222054" vmax="37"/>
+            <xacro:g1_joint name="left_wrist_pitch_joint" lo="-1.614429558" hi="1.614429558" vmax="22"/>
+            <xacro:g1_joint name="left_wrist_yaw_joint" lo="-1.614429558" hi="1.614429558" vmax="22"/>
+            <xacro:g1_joint name="right_shoulder_pitch_joint" lo="-3.0892" hi="2.6704" vmax="37"/>
+            <xacro:g1_joint name="right_shoulder_roll_joint" lo="-2.2515" hi="1.5882" vmax="37"/>
+            <xacro:g1_joint name="right_shoulder_yaw_joint" lo="-2.618" hi="2.618" vmax="37"/>
+            <xacro:g1_joint name="right_elbow_joint" lo="-1.0472" hi="2.0944" vmax="37"/>
+            <xacro:g1_joint name="right_wrist_roll_joint" lo="-1.972222054" hi="1.972222054" vmax="37"/>
+            <xacro:g1_joint name="right_wrist_pitch_joint" lo="-1.614429558" hi="1.614429558" vmax="22"/>
+            <xacro:g1_joint name="right_wrist_yaw_joint" lo="-1.614429558" hi="1.614429558" vmax="22"/>
+        </ros2_control>
+
+        <xacro:if value="${use_gazebo == 'ign'}">
+            <gazebo>
+                <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+                    <robot_param>robot_description</robot_param>
+                    <robot_param_node>robot_state_publisher</robot_param_node>
+                    <parameters>$(find unistackbot_bringup)/config/robots/g1/controllers.yaml</parameters>
+                </plugin>
+            </gazebo>
+        </xacro:if>
+    </xacro:macro>
+</robot>
