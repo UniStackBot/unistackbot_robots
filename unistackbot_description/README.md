@@ -13,12 +13,11 @@ humanoids/<robot>/             人形机器人（双足 G1）
 <任一类别>/<robot>/meshes/     visual/ + collision/ 两套网格
 <任一类别>/<robot>/mujoco/     MJCF 资产（MuJoCo 链; URDF 惯量/结构改动后须再生成, 见其 README）
 <任一类别>/<robot>/ik/         IK 种子库等生成资产（生成器在 unistackbot_algorithm/dls_ik/test/）
-<任一类别>/<robot>/original/   原始 URDF 留档（死档案 diff 基线, 永不修改, 见 arms/original_README.md）
 ```
 
 当前入口读取 [四款机型清单](https://github.com/UniStackBot/UniStackBot/tree/unistackbot_22.04/unistackbot_bringup/config/robots)，由 robot.yaml 指定模型路径。网格使用 package:// URI。外部产品可通过 config:= 指定自己的清单。
 
-## 机型登记表（当前仓库保留模型; 详录在各机型目录 README/original/）
+## 机型登记表（当前仓库保留模型; 详录在各机型目录 README）
 
 > 本仓不内置 MOS 模型。历史 xArm7 示例与当前四款内置机型分开维护。
 
@@ -30,7 +29,7 @@ humanoids/<robot>/             人形机器人（双足 G1）
 | [g1](humanoids/g1/README.md) | humanoids/ | 29 轴双足人形 | [Unitree ROS](https://github.com/unitreerobotics/unitree_ros/tree/42af0795621533717003885bdcbe1c88266a1ce4/robots/g1_description) `42af079` | 2026-12-14 | [BSD-3-Clause](humanoids/g1/LICENSE) |
 
 > 新机型接入时**本表必须同步登记**（来源 URL + 提取提交/日期 + License 三要素）——
-> 这是开源合规与回溯的单一入口；死档案与提取方法见 `arms/original_README.md`。
+> 这是开源合规与回溯的单一入口；历史来源见[机械臂回溯记录](arms/original_README.md)。
 
 ## Piper（参考模型, 新机型照此抄）
 

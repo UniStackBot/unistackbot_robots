@@ -6,8 +6,8 @@
   <description>MoveIt2 接入配置 (M1, piper 试点): SRDF/kinematics/joint_limits/OMPL/JTC 执行配置。
     边界裁决: MoveIt=任务级规划器租户, 执行走链上 JTC (inactive 注册, 执行窗口切换);
     框架控制器/契约零改动, 本包只含 MoveIt 侧配置。</description>
-  <maintainer email="todo@todo.todo">UniStackBot</maintainer>
-  <license>TODO: License declaration</license>
+  <maintainer email="maintainers@unistackbot.org">UniStackBot Maintainers</maintainer>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

@@ -4,8 +4,8 @@
   <name>unistackbot_description</name>
   <version>0.1.0</version>
   <description>机器人描述包，包含 URDF/Xacro 模型、可视化配置与发布 robot_state 的 launch 文件。</description>
-  <maintainer email="todo@todo.todo">UniStackBot</maintainer>
-  <license>TODO: Declaration of license</license>
+  <maintainer email="maintainers@unistackbot.org">UniStackBot Maintainers</maintainer>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
