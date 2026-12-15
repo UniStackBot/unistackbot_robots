@@ -1,0 +1,32 @@
+schema: unistackbot.robot/2
+robot: piper
+description: {sim: 'package://unistackbot_description/arms/piper/urdf/piper.urdf.xacro'}
+groups:
+  piper: [joint1, joint2, joint3, joint4, joint5, joint6, gripper]
+defaults:
+  channel: position
+  observations: [position, velocity]
+  estop_policy: hold_position
+controllers:
+  piper_controller:
+    groups: [piper]
+  piper_external_controller:
+    groups: [piper]
+modes:
+  single:
+    active: [piper_controller]
+    by_algorithm:
+      external: [piper_external_controller]
+profiles:
+  runtime: default
+  hardware: default
+  algorithms:
+    internal:
+      default: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
+      by_controller:
+        piper_external_controller: package://unistackbot_builtin_plugins/config/external_default.yaml
+    external:
+      default: package://unistackbot_builtin_plugins/config/external_default.yaml
+      by_controller:
+        piper_controller: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
+runtime: {default_mode: single}

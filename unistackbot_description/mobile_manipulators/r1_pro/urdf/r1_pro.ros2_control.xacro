@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:arg name="controllers_file" default=""/>
     <!-- A single hardware system for all 24 axes. -->
     <xacro:macro name="r1_pro_ros2_control" params="use_gazebo:=false headless:=true">
         <ros2_control name="r1_pro" type="system">
@@ -82,7 +83,7 @@
                 <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
                     <robot_param>robot_description</robot_param>
                     <robot_param_node>robot_state_publisher</robot_param_node>
-                    <parameters>$(find unistackbot_bringup)/config/robots/r1_pro/controllers.yaml</parameters>
+                    <parameters>$(arg controllers_file)</parameters>
                 </plugin>
             </gazebo>
         </xacro:if>

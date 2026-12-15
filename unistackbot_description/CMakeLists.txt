@@ -4,7 +4,7 @@ project(unistackbot_description)
 find_package(ament_cmake REQUIRED)
 
 # 形态分类目录 (2026-10-14): arms=固定基座 / mobile_manipulators=移动底盘 / humanoids=人形
-install(DIRECTORY arms mobile_manipulators humanoids config launch
+install(DIRECTORY robots arms mobile_manipulators humanoids config launch
   DESTINATION share/${PROJECT_NAME}
 )
 
@@ -13,4 +13,5 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+ament_index_register_resource("unistackbot_robots")
 ament_package()

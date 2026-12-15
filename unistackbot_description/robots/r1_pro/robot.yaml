@@ -1,0 +1,45 @@
+schema: unistackbot.robot/2
+robot: r1_pro
+description: {sim: 'package://unistackbot_description/mobile_manipulators/r1_pro/urdf/r1_pro.urdf.xacro'}
+groups:
+  left_arm: [left_arm_joint1, left_arm_joint2, left_arm_joint3, left_arm_joint4, left_arm_joint5, left_arm_joint6,
+    left_arm_joint7]
+  right_arm: [right_arm_joint1, right_arm_joint2, right_arm_joint3, right_arm_joint4, right_arm_joint5, right_arm_joint6,
+    right_arm_joint7]
+  torso: [torso_joint1, torso_joint2, torso_joint3, torso_joint4]
+  chassis: [steer_motor_joint1, steer_motor_joint2, steer_motor_joint3, wheel_motor_joint1, wheel_motor_joint2,
+    wheel_motor_joint3]
+defaults:
+  channel: position
+  observations: [position, velocity]
+  estop_policy: hold_position
+resource_overrides:
+  wheel_motor_joint1: {channel: velocity, estop_policy: zero_velocity}
+  wheel_motor_joint2: {channel: velocity, estop_policy: zero_velocity}
+  wheel_motor_joint3: {channel: velocity, estop_policy: zero_velocity}
+controllers:
+  left_arm_controller:
+    groups: [left_arm]
+  right_arm_controller:
+    groups: [right_arm]
+  torso_controller:
+    groups: [torso]
+  chassis_controller:
+    groups: [chassis]
+  whole_body_controller:
+    groups: [left_arm, right_arm, torso, chassis]
+modes:
+  split:
+    active: [left_arm_controller, right_arm_controller, torso_controller, chassis_controller]
+  single:
+    active: [whole_body_controller]
+profiles:
+  runtime: default
+  hardware: default
+  algorithms:
+    internal:
+      default: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
+      by_controller: {chassis_controller: 'package://unistackbot_builtin_plugins/config/external_default.yaml',
+        whole_body_controller: 'package://unistackbot_builtin_plugins/config/external_default.yaml'}
+    external: package://unistackbot_builtin_plugins/config/external_default.yaml
+runtime: {default_mode: single}

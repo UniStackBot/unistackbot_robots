@@ -10,7 +10,7 @@
 
 ## 关节拓扑与限位
 
-骨盆连接左右腿（各 6 轴）和腰（3 轴），躯干连接左右臂（各 7 轴）。[机型清单](https://github.com/UniStackBot/UniStackBot/blob/unistackbot_22.04/unistackbot_bringup/config/robots/g1/robot.yaml) 默认 `mode:=single`，由 `whole_body_controller` 控制全部 29 轴。显式指定 `mode:=split` 后五域分别控制。两种模式均使用位置指令、位置与速度观测及逐轴 `hold_position`。
+骨盆连接左右腿（各 6 轴）和腰（3 轴），躯干连接左右臂（各 7 轴）。[机型清单](../../robots/g1/robot.yaml) 默认 `mode:=single`，由 `whole_body_controller` 控制全部 29 轴。显式指定 `mode:=split` 后五域分别控制。两种模式均使用位置指令、位置与速度观测及逐轴 `hold_position`。
 
 | 关节 | 下限 (rad) | 上限 (rad) | 速度上限 (rad/s) |
 |---|---:|---:|---:|

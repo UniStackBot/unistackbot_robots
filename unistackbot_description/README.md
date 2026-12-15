@@ -15,7 +15,7 @@ humanoids/<robot>/             人形机器人（双足 G1）
 <任一类别>/<robot>/ik/         IK 种子库等生成资产（生成器在 unistackbot_algorithm/dls_ik/test/）
 ```
 
-当前入口读取 [四款机型清单](https://github.com/UniStackBot/UniStackBot/tree/unistackbot_22.04/unistackbot_bringup/config/robots)，由 robot.yaml 指定模型路径。网格使用 package:// URI。外部产品可通过 config:= 指定自己的清单。
+当前入口读取 [四款机型清单](robots)，由 robot.yaml 指定模型路径。网格使用 package:// URI。外部产品可通过 config:= 指定自己的清单。
 
 ## 机型登记表（当前仓库保留模型; 详录在各机型目录 README）
 
@@ -55,6 +55,6 @@ ros2 launch unistackbot_description display.launch.py \
 
 - `use_gazebo` 是四态：`false` → SimControlHardware（mock）；`true`/`classic` → Gazebo Classic（链已删，仅惰性保留）；`ign` → Gazebo Sim (Fortress)；`mujoco` → mujoco_ros2_control（MJCF 资产路径经 `mujoco_model` 参数）。
 - `gripper_link` 虽近乎空载也必须保留 `<inertial>` —— Gazebo 会丢弃无惯量 link，连带删掉控制器配置依赖的 `gripper` 关节。
-- 关节 / 接口改动时，同步 `<robot>_ros2_control.xacro`（限位、`max_velocity`、mimic 参数）与 bringup 的 `<robot>_controllers.yaml`，三处是同一契约；改了惯量/结构还要再生成 MJCF（机型目录 `mujoco/README.md` 有命令）。
+- 关节 / 接口改动时，同步 `<robot>_ros2_control.xacro`（限位、`max_velocity`、mimic 参数）与 本包的 `robots/<robot>/robot.yaml` 和 `hardware/default.yaml`，三处是同一契约；改了惯量/结构还要再生成 MJCF（机型目录 `mujoco/README.md` 有命令）。
 - gz 链注意：关节静置压在限位上会被 ODE 限位约束咬死（上游 gz_ros2_control #165）——ign 分支易冻关节的 state_interface 已加 `initial_value` 略离限位线；运行时仍避免命令关节精确停限位静置。
 - IK 裁决卡：piper/xarm7/stationlite 各有 `ik_decision_card.md`（机型目录内）。

@@ -27,29 +27,18 @@ jobs:
       - name: Check local Markdown links
         run: |
           python3 src/unistackbot_robots/.github/check_links.py
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          path: config-source
-          repository: UniStackBot/UniStackBot
-          ref: unistackbot_22.04
-          sparse-checkout: unistackbot_bringup/config/robots
       - name: Expand four robots with three backends
         run: |
           source /opt/ros/humble/setup.bash
           colcon build --base-paths src --packages-select unistackbot_description
           source install/setup.bash
-          # Register only the controller configuration required by the Gazebo xacros.
-          mkdir -p config/share/ament_index/resource_index/packages
-          touch config/share/ament_index/resource_index/packages/unistackbot_bringup
-          ln -s "$PWD/config-source/unistackbot_bringup" config/share/unistackbot_bringup
-          export AMENT_PREFIX_PATH="$PWD/config:$AMENT_PREFIX_PATH"
           share=$(ros2 pkg prefix --share unistackbot_description)
           for model in arms/piper arms/stationlite mobile_manipulators/r1_pro humanoids/g1; do
             robot=${model##*/}
-            test -s "config/share/unistackbot_bringup/config/robots/$robot/controllers.yaml"
+            test -s "$share/robots/$robot/robot.yaml"
             for backend in false mujoco ign; do
-              xacro "$share/$model/urdf/$robot.urdf.xacro" use_ros2_control:=true use_gazebo:="$backend" > "$robot-$backend.urdf"
+              xacro "$share/$model/urdf/$robot.urdf.xacro" controllers_file:=/tmp/controllers.yaml use_ros2_control:=true use_gazebo:="$backend" > "$robot-$backend.urdf"
               grep -q '<ros2_control' "$robot-$backend.urdf"
+              if [[ $backend == ign ]]; then grep -q '<parameters>/tmp/controllers.yaml</parameters>' "$robot-$backend.urdf"; fi
             done
           done

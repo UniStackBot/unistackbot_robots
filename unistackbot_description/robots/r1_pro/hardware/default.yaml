@@ -1,0 +1,26 @@
+schema: unistackbot.hardware/1
+limits:
+  steer_motor_joint1: {max_step_delta: 0.012}
+  steer_motor_joint2: {max_step_delta: 0.012}
+  steer_motor_joint3: {max_step_delta: 0.012}
+  wheel_motor_joint1: {max_velocity: 30.0, max_step_delta: 0.1}
+  wheel_motor_joint2: {max_velocity: 30.0, max_step_delta: 0.1}
+  wheel_motor_joint3: {max_velocity: 30.0, max_step_delta: 0.1}
+  left_arm_joint1: {max_step_delta: 0.0142418}
+  left_arm_joint2: {max_step_delta: 0.0142418}
+  left_arm_joint3: {max_step_delta: 0.0167552}
+  left_arm_joint4: {max_step_delta: 0.0167552}
+  left_arm_joint5: {max_step_delta: 0.020944}
+  left_arm_joint6: {max_step_delta: 0.020944}
+  left_arm_joint7: {max_step_delta: 0.020944}
+  right_arm_joint1: {max_step_delta: 0.0142418}
+  right_arm_joint2: {max_step_delta: 0.0142418}
+  right_arm_joint3: {max_step_delta: 0.0167552}
+  right_arm_joint4: {max_step_delta: 0.0167552}
+  right_arm_joint5: {max_step_delta: 0.020944}
+  right_arm_joint6: {max_step_delta: 0.020944}
+  right_arm_joint7: {max_step_delta: 0.020944}
+  torso_joint1: {max_step_delta: 0.005}
+  torso_joint2: {max_step_delta: 0.005}
+  torso_joint3: {max_step_delta: 0.005}
+  torso_joint4: {max_step_delta: 0.005}

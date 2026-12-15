@@ -50,7 +50,7 @@ ros2 launch unistackbot_description display.launch.py model:="$share/humanoids/g
 
 ### 验证三后端 Xacro 展开
 
-Gazebo 展开时会读取主仓的控制器配置。请先加载已构建的 `unistackbot_bringup` 工作区，或参考[模型验证流程](.github/workflows/ci.yml)注册配置目录。该流程检查四款机型的 12 种组合。Piper 的原始导入文件已改用 [Git 历史回溯](unistackbot_description/arms/original_README.md)。
+Gazebo 模型通过 `controllers_file` 接收启动时生成的参数文件。[模型验证流程](.github/workflows/ci.yml) 可在本仓独立运行。该流程检查四款机型的 12 种组合。Piper 的原始导入文件已改用 [Git 历史回溯](unistackbot_description/arms/original_README.md)。
 
 ```bash
 # 校验 mock / mujoco / gz 三种 ros2_control 后端展开（以 g1 为例）
@@ -119,3 +119,7 @@ unistackbot_robots/
 ## 许可证与第三方模型声明
 
 本仓库脚手架与集成文件采用 [Apache-2.0](LICENSE) 许可证；各机器人三维模型与 URDF/MJCF 资产遵循其各自原始上游厂商/社区许可（仓库根目录 `LICENSE` 不覆盖第三方模型原始授权）。
+
+## 机型配置
+
+[四款机型](unistackbot_description/robots) 分别维护 robot.yaml 和 hardware/default.yaml，采用 `unistackbot.robot/2`。描述包注册 `unistackbot_robots` 资源，启动器自动发现已安装的清单。URDF 提供关节硬限位，硬件文件声明必要的收紧值和步长。加载完整工作区后执行 `ros2 run unistackbot_bringup dump_robot_config.py --robot g1 --mode split` 检查五域的绑定。

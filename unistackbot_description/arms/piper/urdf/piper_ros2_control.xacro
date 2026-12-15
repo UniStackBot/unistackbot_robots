@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:arg name="controllers_file" default=""/>
 
     <xacro:macro name="piper_ros2_control" params="use_gripper:=true use_gazebo:=false headless:=true">
 
@@ -191,7 +192,7 @@
         <xacro:if value="${use_gazebo in [True, 'true', 'classic']}">
             <gazebo>
                 <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
-                    <parameters>$(find unistackbot_bringup)/config/robots/piper/controllers.yaml</parameters>
+                    <parameters>$(arg controllers_file)</parameters>
                 </plugin>
             </gazebo>
         </xacro:if>
@@ -200,7 +201,7 @@
                 <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
                     <robot_param>robot_description</robot_param>
                     <robot_param_node>robot_state_publisher</robot_param_node>
-                    <parameters>$(find unistackbot_bringup)/config/robots/piper/controllers.yaml</parameters>
+                    <parameters>$(arg controllers_file)</parameters>
                 </plugin>
             </gazebo>
         </xacro:if>

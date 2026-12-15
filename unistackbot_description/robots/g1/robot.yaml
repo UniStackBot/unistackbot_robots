@@ -1,0 +1,40 @@
+schema: unistackbot.robot/2
+robot: g1
+description: {sim: 'package://unistackbot_description/humanoids/g1/urdf/g1.urdf.xacro'}
+groups:
+  left_leg: [left_hip_pitch_joint, left_hip_roll_joint, left_hip_yaw_joint, left_knee_joint, left_ankle_pitch_joint,
+    left_ankle_roll_joint]
+  right_leg: [right_hip_pitch_joint, right_hip_roll_joint, right_hip_yaw_joint, right_knee_joint, right_ankle_pitch_joint,
+    right_ankle_roll_joint]
+  waist: [waist_yaw_joint, waist_roll_joint, waist_pitch_joint]
+  left_arm: [left_shoulder_pitch_joint, left_shoulder_roll_joint, left_shoulder_yaw_joint, left_elbow_joint, left_wrist_roll_joint,
+    left_wrist_pitch_joint, left_wrist_yaw_joint]
+  right_arm: [right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint, right_elbow_joint,
+    right_wrist_roll_joint, right_wrist_pitch_joint, right_wrist_yaw_joint]
+defaults:
+  channel: position
+  observations: [position, velocity]
+  estop_policy: hold_position
+controllers:
+  left_leg_controller:
+    groups: [left_leg]
+  right_leg_controller:
+    groups: [right_leg]
+  waist_controller:
+    groups: [waist]
+  left_arm_controller:
+    groups: [left_arm]
+  right_arm_controller:
+    groups: [right_arm]
+  whole_body_controller:
+    groups: [left_leg, right_leg, waist, left_arm, right_arm]
+modes:
+  single:
+    active: [whole_body_controller]
+  split:
+    active: [left_leg_controller, right_leg_controller, waist_controller, left_arm_controller, right_arm_controller]
+profiles:
+  runtime: default
+  hardware: default
+  algorithms: {internal: 'package://unistackbot_builtin_plugins/config/joint_position_default.yaml', external: 'package://unistackbot_builtin_plugins/config/external_default.yaml'}
+runtime: {default_mode: single}
