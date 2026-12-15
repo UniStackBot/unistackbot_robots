@@ -122,4 +122,4 @@ unistackbot_robots/
 
 ## 机型配置
 
-[四款机型](unistackbot_description/robots) 分别维护 robot.yaml 和 hardware/default.yaml，采用 `unistackbot.robot/2`。描述包注册 `unistackbot_robots` 资源，启动器自动发现已安装的清单。URDF 提供关节硬限位，硬件文件声明必要的收紧值和步长。加载完整工作区后执行 `ros2 run unistackbot_bringup dump_robot_config.py --robot g1 --mode split` 检查五域的绑定。
+[四款机型](unistackbot_description/robots) 仅维护模型和 `unistackbot.robot/2` 拓扑清单 robot.yaml。描述包注册 `unistackbot_robots` 资源，启动器自动发现已安装的清单。URDF 提供关节硬限位，`profiles.hardware: default` 由启动器解析到[硬件仓](https://github.com/UniStackBot/unistackbot_hardware/tree/unistackbot_22.04/bus/config/robots)的 `bus/config/robots/<robot>/default.yaml`，总线、RobotSystem 参数、软限位与步长在该仓维护。加载完整工作区后执行 `ros2 run unistackbot_bringup dump_robot_config.py --robot g1 --mode split` 检查五域的绑定。
