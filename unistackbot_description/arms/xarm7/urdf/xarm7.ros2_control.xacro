@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="controllers_file" default=""/>
+  <xacro:macro name="xarm7_axis" params="name lo hi speed">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <param name="min">${lo}</param>
+      <param name="max">${hi}</param>
+      <param name="max_velocity">${speed}</param>
+    </joint>
+  </xacro:macro>
+  <xacro:macro name="xarm7_axes" params="prefix">
+    <xacro:xarm7_axis name="${prefix}joint1" lo="-6.283185307179586" hi="6.283185307179586" speed="3.14"/>
+    <xacro:xarm7_axis name="${prefix}joint2" lo="-2.059" hi="2.0944" speed="3.14"/>
+    <xacro:xarm7_axis name="${prefix}joint3" lo="-6.283185307179586" hi="6.283185307179586" speed="3.14"/>
+    <xacro:xarm7_axis name="${prefix}joint4" lo="-0.19198" hi="3.927" speed="3.14"/>
+    <xacro:xarm7_axis name="${prefix}joint5" lo="-6.283185307179586" hi="6.283185307179586" speed="3.14"/>
+    <xacro:xarm7_axis name="${prefix}joint6" lo="-1.69297" hi="3.141592653589793" speed="3.14"/>
+    <xacro:xarm7_axis name="${prefix}joint7" lo="-6.283185307179586" hi="6.283185307179586" speed="3.14"/>
+  </xacro:macro>
+  <xacro:macro name="xarm7_control" params="model backend headless **axes">
+    <ros2_control name="${model}" type="system">
+      <hardware>
+        <xacro:if value="${backend == 'mujoco'}">
+          <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
+          <param name="mujoco_model">$(find unistackbot_description)/arms/xarm7/mujoco/${model}.xml</param>
+          <param name="sim_speed_factor">1.0</param>
+          <param name="headless">${'true' if headless in [True, 'true'] else 'false'}</param>
+        </xacro:if>
+        <xacro:if value="${backend == 'ign'}">
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </xacro:if>
+        <xacro:unless value="${backend in ['ign', 'mujoco']}">
+          <plugin>unistackbot_sim_control/SimControlHardware</plugin>
+          <param name="backend">kinematic</param>
+        </xacro:unless>
+      </hardware>
+      <xacro:insert_block name="axes"/>
+    </ros2_control>
+    <xacro:if value="${backend == 'ign'}">
+      <gazebo>
+        <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+          <parameters>$(arg controllers_file)</parameters>
+        </plugin>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+</robot>

@@ -19,7 +19,7 @@ jobs:
       - name: Install dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git build-essential python3-colcon-common-extensions ros-humble-ament-lint-auto ros-humble-ament-lint-common ros-humble-xacro
+          apt-get install -y --no-install-recommends git build-essential python3-colcon-common-extensions ros-humble-ament-lint-auto ros-humble-ament-lint-common ros-humble-xacro ros-humble-mujoco-vendor
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -27,14 +27,15 @@ jobs:
       - name: Check local Markdown links
         run: |
           python3 src/unistackbot_robots/.github/check_links.py
-      - name: Expand four robots with three backends
+      - name: Expand five robots with three backends
         run: |
           source /opt/ros/humble/setup.bash
           colcon build --base-paths src --packages-select unistackbot_description
           source install/setup.bash
           share=$(ros2 pkg prefix --share unistackbot_description)
-          for model in arms/piper arms/stationlite mobile_manipulators/r1_pro humanoids/g1; do
+          for model in arms/piper arms/xarm7 arms/xarm7_dual mobile_manipulators/r1_pro humanoids/g1; do
             robot=${model##*/}
+            if [[ $robot == xarm7_dual ]]; then model=arms/xarm7; fi
             test -s "$share/robots/$robot/robot.yaml"
             for backend in false mujoco ign; do
               xacro "$share/$model/urdf/$robot.urdf.xacro" controllers_file:=/tmp/controllers.yaml use_ros2_control:=true use_gazebo:="$backend" > "$robot-$backend.urdf"
@@ -42,3 +43,22 @@ jobs:
               if [[ $backend == ign ]]; then grep -q '<parameters>/tmp/controllers.yaml</parameters>' "$robot-$backend.urdf"; fi
             done
           done
+      - name: Load both xArm fixtures with native MuJoCo
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          export MUJOCO_LIB="$(ros2 pkg prefix mujoco_vendor)/opt/mujoco_vendor/lib/libmujoco.so"
+          export MODEL_DIR="$(ros2 pkg prefix --share unistackbot_description)/arms/xarm7/mujoco"
+          python3 - <<'PYTHON'
+          import ctypes as c
+          import os
+          mj = c.CDLL(os.environ["MUJOCO_LIB"])
+          mj.mj_loadXML.restype = c.c_void_p
+          mj.mj_deleteModel.argtypes = [c.c_void_p]
+          for name in ('xarm7', 'xarm7_dual'):
+              path = os.path.join(os.environ['MODEL_DIR'], name + '.xml')
+              error = c.create_string_buffer(2048)
+              model = mj.mj_loadXML(os.fsencode(path), None, error, len(error))
+              assert model and not error.value, (path, error.value)
+              mj.mj_deleteModel(model)
+          PYTHON

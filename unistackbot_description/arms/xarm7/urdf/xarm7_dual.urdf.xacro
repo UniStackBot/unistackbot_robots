@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="xarm7_dual">
+  <xacro:arg name="use_ros2_control" default="false"/>
+  <xacro:arg name="use_gazebo" default="false"/>
+  <xacro:arg name="headless" default="true"/>
+  <xacro:include filename="xarm7_macro.xacro"/>
+  <xacro:include filename="xarm7_dual.ros2_control.xacro"/>
+  <link name="world"/>
+  <xacro:xarm7_arm prefix="left_" parent="world">
+    <origin xyz="0 0.35 0" rpy="0 0 0"/>
+  </xacro:xarm7_arm>
+  <xacro:xarm7_arm prefix="right_" parent="world">
+    <origin xyz="0 -0.35 0" rpy="0 0 0"/>
+  </xacro:xarm7_arm>
+  <xacro:if value="$(arg use_ros2_control)">
+    <xacro:xarm7_control model="xarm7_dual" backend="$(arg use_gazebo)" headless="$(arg headless)">
+      <axes>
+        <xacro:xarm7_axes prefix="left_"/>
+        <xacro:xarm7_axes prefix="right_"/>
+      </axes>
+    </xacro:xarm7_control>
+  </xacro:if>
+</robot>

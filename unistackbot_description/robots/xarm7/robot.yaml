@@ -1,0 +1,55 @@
+schema: unistackbot.robot/2
+
+robot: xarm7
+
+description:
+  sim: package://unistackbot_description/arms/xarm7/urdf/xarm7.urdf.xacro
+
+groups:
+  xarm7:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+    - joint7
+
+defaults:
+  channel: position
+  observations:
+    - position
+    - velocity
+  estop_policy: hold_position
+
+controllers:
+  xarm7_controller:
+    groups:
+      - xarm7
+  xarm7_external_controller:
+    groups:
+      - xarm7
+
+modes:
+  single:
+    active:
+      - xarm7_controller
+    by_algorithm:
+      external:
+        - xarm7_external_controller
+
+profiles:
+  runtime: default
+  hardware: default
+  algorithms:
+    internal:
+      default: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
+      by_controller:
+        xarm7_external_controller: package://unistackbot_builtin_plugins/config/external_default.yaml
+    external:
+      default: package://unistackbot_builtin_plugins/config/external_default.yaml
+      by_controller:
+        xarm7_controller: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
+
+runtime:
+  default_mode: single

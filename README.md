@@ -11,7 +11,8 @@
 | 机型名（`robot:=`） | 形态分类 | 受控自由度与通道 | 三后端支持 | 模型入口与文档 | 来源与许可说明 |
 |---|---|---|---|---|---|
 | **`piper`** | 单臂（`arms/`） | **7 轴**（6 旋转关节 + 1 夹爪 + 2 mimic 手指），全位置通道 | `mock` / `mujoco` / `gz` | [piper.urdf.xacro](unistackbot_description/arms/piper/urdf/piper.urdf.xacro) · [piper.xml](unistackbot_description/arms/piper/mujoco/piper.xml) | [来源记录](unistackbot_description/arms/original_README.md)（未随附独立许可文件，公开发布前请自行核验上游授权） |
-| **`stationlite`** | 双臂（`arms/`） | **12 轴**（左臂 6 + 右臂 6），支持双臂分治 ↔ 12 轴合一热切 | `mock` / `mujoco` / `gz` | [stationlite.urdf.xacro](unistackbot_description/arms/stationlite/urdf/stationlite.urdf.xacro) · [stationlite.xml](unistackbot_description/arms/stationlite/mujoco/stationlite.xml) | [Lumos StationLite 说明](unistackbot_description/arms/stationlite/README.md)（许可待核实） |
+| **`xarm7`** | 单臂 | 7 轴 | `mock` / `mujoco` / `gz` | [URDF](unistackbot_description/arms/xarm7/urdf/xarm7.urdf.xacro) · [MJCF](unistackbot_description/arms/xarm7/mujoco/xarm7.xml) | [UFACTORY xArm 7 · BSD-3-Clause](unistackbot_description/arms/xarm7/README.md) |
+| **`xarm7_dual`** | 双臂 | 14 轴，可按左右各 7 轴分治 | `mock` / `mujoco` / `gz` | [URDF](unistackbot_description/arms/xarm7/urdf/xarm7_dual.urdf.xacro) · [MJCF](unistackbot_description/arms/xarm7/mujoco/xarm7_dual.xml) | [UFACTORY xArm 7 · BSD-3-Clause](unistackbot_description/arms/xarm7/README.md) |
 | **`r1_pro`** | 轮式双臂（`mobile_manipulators/`） | **24 轴**（双臂 14 + 躯干 4 + 3 转向位置 + 3 驱动轮**速度**混通道） | `mock` / `mujoco` / `gz` 展开 | [r1_pro.urdf.xacro](unistackbot_description/mobile_manipulators/r1_pro/urdf/r1_pro.urdf.xacro) · [r1_pro.xml](unistackbot_description/mobile_manipulators/r1_pro/mujoco/r1_pro.xml) | XHT 轮式双臂历史模型（许可待核实） |
 | **`g1`** | 双足人形（`humanoids/`） | **29 轴**（左腿 6 + 右腿 6 + 腰 3 + 左臂 7 + 右臂 7），支持 5 域分治 ↔ 29 轴全身合一 | `mock` / `mujoco` / `gz` 展开 | [g1.urdf.xacro](unistackbot_description/humanoids/g1/urdf/g1.urdf.xacro) · [g1.xml](unistackbot_description/humanoids/g1/mujoco/g1.xml) · [g1_freebase.xml](unistackbot_description/humanoids/g1/mujoco/g1_freebase.xml) | [Unitree 官方来源与版本](unistackbot_description/humanoids/g1/README.md)，随附原版 [BSD-3-Clause LICENSE](unistackbot_description/humanoids/g1/LICENSE) |
 
@@ -25,7 +26,7 @@
 
 | 目录 / 包名 | 说明 |
 |---|---|
-| [unistackbot_description/](unistackbot_description/README.md) | 全部 4 款机型的 URDF/Xacro、网格、MuJoCo MJCF 及通用可视化启动器 `display.launch.py` |
+| [unistackbot_description/](unistackbot_description/README.md) | 全部 5 款机型的 URDF/Xacro、网格、MuJoCo MJCF 及通用可视化启动器 `display.launch.py` |
 | [unistackbot_moveit_config/](unistackbot_moveit_config/README.md) | 历史 Piper MoveIt2 配置文件（SRDF / kinematics / joint limits 归档参考，尚未迁移至 `UnifiedController`） |
 
 ---
@@ -43,14 +44,14 @@ share=$(ros2 pkg prefix --share unistackbot_description)
 
 # 任选一款机型在 RViz 中可视化预览（带 joint_state_publisher_gui）
 ros2 launch unistackbot_description display.launch.py model:="$share/arms/piper/urdf/piper.urdf.xacro"
-ros2 launch unistackbot_description display.launch.py model:="$share/arms/stationlite/urdf/stationlite.urdf.xacro"
+ros2 launch unistackbot_description display.launch.py model:="$share/arms/xarm7/urdf/xarm7_dual.urdf.xacro"
 ros2 launch unistackbot_description display.launch.py model:="$share/mobile_manipulators/r1_pro/urdf/r1_pro.urdf.xacro"
 ros2 launch unistackbot_description display.launch.py model:="$share/humanoids/g1/urdf/g1.urdf.xacro"
 ```
 
 ### 验证三后端 Xacro 展开
 
-Gazebo 模型通过 `controllers_file` 接收启动时生成的参数文件。[模型验证流程](.github/workflows/ci.yml) 可在本仓独立运行。该流程检查四款机型的 12 种组合。Piper 的原始导入文件已改用 [Git 历史回溯](unistackbot_description/arms/original_README.md)。
+Gazebo 模型通过 `controllers_file` 接收启动时生成的参数文件。[模型验证流程](.github/workflows/ci.yml) 可在本仓独立运行。该流程检查五款机型的 15 种组合。Piper 的原始导入文件已改用 [Git 历史回溯](unistackbot_description/arms/original_README.md)。
 
 ```bash
 # 校验 mock / mujoco / gz 三种 ros2_control 后端展开（以 g1 为例）
@@ -70,8 +71,11 @@ xacro "$share/humanoids/g1/urdf/g1.urdf.xacro" use_ros2_control:=true use_gazebo
 ros2 launch unistackbot_bringup robot.launch.py robot:=piper backend:=mock
 ros2 launch unistackbot_bringup robot.launch.py robot:=piper backend:=mujoco
 
-# 双臂 StationLite（分治 mode:=split 或合一 mode:=single）
-ros2 launch unistackbot_bringup robot.launch.py robot:=stationlite backend:=mock mode:=split
+# 单臂 xArm 7
+ros2 launch unistackbot_bringup robot.launch.py robot:=xarm7 backend:=mujoco
+
+# 双臂 xArm 7（分治 mode:=split 或合一 mode:=single）
+ros2 launch unistackbot_bringup robot.launch.py robot:=xarm7_dual backend:=mock mode:=split
 
 # 24 轴轮式双臂 R1 Pro（混通道：位置 + 轮速）
 ros2 launch unistackbot_bringup robot.launch.py robot:=r1_pro backend:=mujoco mode:=single
@@ -94,7 +98,7 @@ unistackbot_robots/
 ├── unistackbot_description/
 │   ├── arms/
 │   │   ├── piper/                 # 7 轴单臂（urdf / meshes / mujoco）
-│   │   └── stationlite/           # 12 轴双臂（urdf / meshes / mujoco）
+│   │   └── xarm7/                 # 单臂与双臂共用（urdf / meshes / mujoco）
 │   ├── mobile_manipulators/
 │   │   └── r1_pro/                # 24 轴轮式双臂（urdf / meshes / mujoco）
 │   ├── humanoids/
@@ -122,4 +126,4 @@ unistackbot_robots/
 
 ## 机型配置
 
-[四款机型](unistackbot_description/robots) 仅维护模型和 `unistackbot.robot/2` 拓扑清单 robot.yaml。描述包注册 `unistackbot_robots` 资源，启动器自动发现已安装的清单。URDF 提供关节硬限位，`profiles.hardware: default` 由启动器解析到[硬件仓](https://github.com/UniStackBot/unistackbot_hardware/tree/unistackbot_22.04/bus/config/robots)的 `bus/config/robots/<robot>/default.yaml`，总线、RobotSystem 参数、软限位与步长在该仓维护。加载完整工作区后执行 `ros2 run unistackbot_bringup dump_robot_config.py --robot g1 --mode split` 检查五域的绑定。
+[五款机型](unistackbot_description/robots) 仅维护模型和 `unistackbot.robot/2` 拓扑清单 robot.yaml。描述包注册 `unistackbot_robots` 资源，启动器自动发现已安装的清单。URDF 提供关节硬限位，`profiles.hardware: default` 由启动器解析到[硬件仓](https://github.com/UniStackBot/unistackbot_hardware/tree/unistackbot_22.04/bus/config/robots)的 `bus/config/robots/<robot>/default.yaml`，总线、RobotSystem 参数、软限位与步长在该仓维护。加载完整工作区后执行 `ros2 run unistackbot_bringup dump_robot_config.py --robot g1 --mode split` 检查五域的绑定。

@@ -15,16 +15,17 @@ humanoids/<robot>/             人形机器人（双足 G1）
 <任一类别>/<robot>/ik/         IK 种子库等生成资产（生成器在 unistackbot_algorithm/dls_ik/test/）
 ```
 
-当前入口读取 [四款机型清单](robots)，由 robot.yaml 指定模型路径。网格使用 package:// URI。外部产品可通过 config:= 指定自己的清单。
+当前入口读取 [五款机型清单](robots)，由 robot.yaml 指定模型路径。网格使用 package:// URI。外部产品可通过 config:= 指定自己的清单。
 
 ## 机型登记表（当前仓库保留模型; 详录在各机型目录 README）
 
-> 本仓不内置 MOS 模型。历史 xArm7 示例与当前四款内置机型分开维护。
+> 本仓不内置 MOS 模型。xArm 7 单双臂使用相同的关节名后缀和限位。
 
 | 机型 | 类别 | 形态 | 开源来源 | 导入日期 | License |
 |---|---|---|---|---|---|
 | **piper** | arms/ | 6-DoF 球腕臂+夹爪, 参考模型 | [Piper 社区 ROS 包](https://github.com/Piper-Lang)（社区发起方 AgileX 系; 提取提交 `94fea82`） | 2026-09 早期 | 未见独立许可文件 |
-| **stationlite** | arms/ | 双臂：底座 + 左右 6-DoF + 夹爪 | Lumos StationLite | 2026-10 | 待核实 |
+| [xarm7](arms/xarm7/README.md) | arms/ | 单臂 7 轴 | UFACTORY、MuJoCo Menagerie | 2026-12 | BSD-3-Clause |
+| [xarm7_dual](robots/xarm7_dual/robot.yaml) | arms/ | 双臂 14 轴 | 共用 xarm7 网格 | 2026-12 | BSD-3-Clause |
 | **r1_pro** | mobile_manipulators/ | 24 轴轮式双臂 | XHT R1 Pro，仓内历史资产 | — | 待核实 |
 | [g1](humanoids/g1/README.md) | humanoids/ | 29 轴双足人形 | [Unitree ROS](https://github.com/unitreerobotics/unitree_ros/tree/42af0795621533717003885bdcbe1c88266a1ce4/robots/g1_description) `42af079` | 2026-12-14 | [BSD-3-Clause](humanoids/g1/LICENSE) |
 
@@ -57,4 +58,4 @@ ros2 launch unistackbot_description display.launch.py \
 - `gripper_link` 虽近乎空载也必须保留 `<inertial>` —— Gazebo 会丢弃无惯量 link，连带删掉控制器配置依赖的 `gripper` 关节。
 - 关节 / 接口改动时，同步 `<robot>_ros2_control.xacro`（限位、`max_velocity`、mimic 参数）和本包拓扑 `robots/<robot>/robot.yaml`，并核对[硬件仓](https://github.com/UniStackBot/unistackbot_hardware/tree/unistackbot_22.04/bus/config/robots)中的总线、软限位和步长。改了惯量/结构还要再生成 MJCF（机型目录 `mujoco/README.md` 有命令）。
 - gz 链注意：关节静置压在限位上会被 ODE 限位约束咬死（上游 gz_ros2_control #165）——ign 分支易冻关节的 state_interface 已加 `initial_value` 略离限位线；运行时仍避免命令关节精确停限位静置。
-- IK 裁决卡：piper/xarm7/stationlite 各有 `ik_decision_card.md`（机型目录内）。
+- xArm 7 的两种安装方式见[模型说明](arms/xarm7/README.md)。

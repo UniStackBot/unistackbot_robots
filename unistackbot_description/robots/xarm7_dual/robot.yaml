@@ -1,0 +1,62 @@
+schema: unistackbot.robot/2
+
+robot: xarm7_dual
+
+description:
+  sim: package://unistackbot_description/arms/xarm7/urdf/xarm7_dual.urdf.xacro
+
+groups:
+  left_arm:
+    - left_joint1
+    - left_joint2
+    - left_joint3
+    - left_joint4
+    - left_joint5
+    - left_joint6
+    - left_joint7
+  right_arm:
+    - right_joint1
+    - right_joint2
+    - right_joint3
+    - right_joint4
+    - right_joint5
+    - right_joint6
+    - right_joint7
+
+defaults:
+  channel: position
+  observations:
+    - position
+    - velocity
+  estop_policy: hold_position
+
+controllers:
+  left_arm_controller:
+    groups:
+      - left_arm
+  right_arm_controller:
+    groups:
+      - right_arm
+  dual_arm_controller:
+    groups:
+      - left_arm
+      - right_arm
+
+modes:
+  single:
+    active:
+      - dual_arm_controller
+  split:
+    active:
+      - left_arm_controller
+      - right_arm_controller
+
+profiles:
+  runtime: default
+  hardware: default
+  algorithms:
+    internal: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
+    external: package://unistackbot_builtin_plugins/config/external_default.yaml
+
+runtime:
+  default_mode: single
