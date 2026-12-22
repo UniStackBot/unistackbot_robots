@@ -1,4 +1,5 @@
 <?xml version="1.0"?>
+<!-- Modified by UniStackBot for its R1 Pro integration. Adapted model/configuration, not an upstream original. Upstream: OpenGalaxea/GalaxeaManipSim @ abe7f5161eeaa150e6eaffdf443af5df7f23f356. See ../README.md, ../LICENSE and ../NOTICE. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
     <!-- Wheel centres are offset once, at the drive joint. -->
     <xacro:macro name="r1_pro_wheel_module" params="idx px py">

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by UniStackBot for its R1 Pro integration. Adapted model/configuration, not an upstream original. Upstream: OpenGalaxea/GalaxeaManipSim @ abe7f5161eeaa150e6eaffdf443af5df7f23f356. See ../README.md, ../LICENSE and ../NOTICE. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
     <!-- r1_pro 运动学宏 —— 程序化提取自 official urdf_r1pro_g1z_2026 (2026-10-14, 数字零手抄)
          官方 R1 Pro = 双 7-DoF 臂 + 4-DoF 旋转腰 + 三轮独立转向 (steer+wheel_motor) + g1z 双指爪

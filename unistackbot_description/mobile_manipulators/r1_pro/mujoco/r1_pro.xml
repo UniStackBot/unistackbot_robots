@@ -1,3 +1,4 @@
+<!-- Modified by UniStackBot for its R1 Pro integration. Adapted model/configuration, not an upstream original. Upstream: OpenGalaxea/GalaxeaManipSim @ abe7f5161eeaa150e6eaffdf443af5df7f23f356. See ../README.md, ../LICENSE and ../NOTICE. -->
 <mujoco model="r1_pro">
   <compiler angle="radian" meshdir="../meshes/" />
   <option timestep="0.001" integrator="implicitfast" />

@@ -26,7 +26,7 @@ humanoids/<robot>/             人形机器人（双足 G1）
 | [piper](arms/piper/README.md) | arms/ | 六轴臂和夹爪 | AgileX piper_ros | 2026-09 | [MIT](arms/piper/LICENSE) |
 | [xarm7](arms/xarm7/README.md) | arms/ | 单臂 7 轴 | UFACTORY、MuJoCo Menagerie | 2026-12 | BSD-3-Clause |
 | [xarm7_dual](robots/xarm7_dual/robot.yaml) | arms/ | 双臂 14 轴 | 共用 xarm7 网格 | 2026-12 | BSD-3-Clause |
-| [r1_pro](mobile_manipulators/r1_pro/README.md) | mobile_manipulators/ | 24 轴轮式双臂 | Galaxea R1 Pro | — | 再分发授权待确认 |
+| [r1_pro](mobile_manipulators/r1_pro/README.md) | mobile_manipulators/ | 24 轴轮式双臂 | Galaxea R1 Pro | [Apache-2.0](mobile_manipulators/r1_pro/LICENSE) | [来源及 NOTICE](mobile_manipulators/r1_pro/README.md) |
 | [g1](humanoids/g1/README.md) | humanoids/ | 29 轴双足人形 | [Unitree ROS](https://github.com/unitreerobotics/unitree_ros/tree/42af0795621533717003885bdcbe1c88266a1ce4/robots/g1_description) `42af079` | 2026-12-14 | [BSD-3-Clause](humanoids/g1/LICENSE) |
 
 > 新机型接入时**本表必须同步登记**（来源 URL + 提取提交/日期 + License 三要素）——

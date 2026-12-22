@@ -1,6 +1,6 @@
 # unistackbot_robots
 
-[UniStackBot](https://github.com/UniStackBot/UniStackBot) 以机器人模型和统一控制契约为基础，以纯 C++ 实时控制为核心。本仓负责多形态模型与命名资源。详见 [v0.0.1 变更记录](CHANGELOG.md)。
+[UniStackBot](https://github.com/UniStackBot/UniStackBot) 以机器人模型和统一控制契约为基础，以纯 C++ 实时控制为核心。本仓负责多形态模型与命名资源。详见 [发布记录](CHANGELOG.md)。
 
 **UniStackBot 生态的公共多形态机器人模型资产仓库**：集中维护 4 类典型机器人形态（**单臂、双臂、轮式双臂、双足人形**）的 URDF / Xacro、`ros2_control` 三后端声明、三维网格与 MuJoCo MJCF 物理模型，将大体积几何资产与轻量化控制框架彻底解耦。
 
@@ -15,7 +15,7 @@
 | **`piper`** | 单臂（`arms/`） | **7 轴**（6 旋转关节 + 1 夹爪 + 2 mimic 手指），全位置通道 | `mock` / `mujoco` / `gz` | [piper.urdf.xacro](unistackbot_description/arms/piper/urdf/piper.urdf.xacro) · [piper.xml](unistackbot_description/arms/piper/mujoco/piper.xml) | [AgileX Piper · MIT 与来源说明](unistackbot_description/arms/piper/README.md) |
 | **`xarm7`** | 单臂 | 7 轴 | `mock` / `mujoco` / `gz` | [URDF](unistackbot_description/arms/xarm7/urdf/xarm7.urdf.xacro) · [MJCF](unistackbot_description/arms/xarm7/mujoco/xarm7.xml) | [UFACTORY xArm 7 · BSD-3-Clause](unistackbot_description/arms/xarm7/README.md) |
 | **`xarm7_dual`** | 双臂 | 14 轴，可按左右各 7 轴分治 | `mock` / `mujoco` / `gz` | [URDF](unistackbot_description/arms/xarm7/urdf/xarm7_dual.urdf.xacro) · [MJCF](unistackbot_description/arms/xarm7/mujoco/xarm7_dual.xml) | [UFACTORY xArm 7 · BSD-3-Clause](unistackbot_description/arms/xarm7/README.md) |
-| **`r1_pro`** | 轮式双臂（`mobile_manipulators/`） | **24 轴**（双臂 14 + 躯干 4 + 3 转向位置 + 3 驱动轮**速度**混通道） | `mock` / `mujoco` / `gz` 展开 | [r1_pro.urdf.xacro](unistackbot_description/mobile_manipulators/r1_pro/urdf/r1_pro.urdf.xacro) · [r1_pro.xml](unistackbot_description/mobile_manipulators/r1_pro/mujoco/r1_pro.xml) | [Galaxea R1 Pro · 再分发授权待确认](unistackbot_description/mobile_manipulators/r1_pro/README.md) |
+| **`r1_pro`** | 轮式双臂（`mobile_manipulators/`） | **24 轴**（双臂 14 + 躯干 4 + 3 转向位置 + 3 驱动轮**速度**混通道） | `mock` / `mujoco` / `gz` 展开 | [r1_pro.urdf.xacro](unistackbot_description/mobile_manipulators/r1_pro/urdf/r1_pro.urdf.xacro) · [r1_pro.xml](unistackbot_description/mobile_manipulators/r1_pro/mujoco/r1_pro.xml) | [Galaxea R1 Pro · Apache-2.0 与来源说明](unistackbot_description/mobile_manipulators/r1_pro/README.md) |
 | **`g1`** | 双足人形（`humanoids/`） | **29 轴**（左腿 6 + 右腿 6 + 腰 3 + 左臂 7 + 右臂 7），支持 5 域分治 ↔ 29 轴全身合一 | `mock` / `mujoco` / `gz` 展开 | [g1.urdf.xacro](unistackbot_description/humanoids/g1/urdf/g1.urdf.xacro) · [g1.xml](unistackbot_description/humanoids/g1/mujoco/g1.xml) · [g1_freebase.xml](unistackbot_description/humanoids/g1/mujoco/g1_freebase.xml) | [Unitree 官方来源与版本](unistackbot_description/humanoids/g1/README.md)，随附原版 [BSD-3-Clause LICENSE](unistackbot_description/humanoids/g1/LICENSE) |
 
 > **Unitree G1 MuJoCo 双模型说明**：
@@ -29,7 +29,6 @@
 | 目录 / 包名 | 说明 |
 |---|---|
 | [unistackbot_description/](unistackbot_description/README.md) | 全部 5 款机型的 URDF/Xacro、网格、MuJoCo MJCF 及通用可视化启动器 `display.launch.py` |
-| [unistackbot_moveit_config/](unistackbot_moveit_config/README.md) | 历史 Piper MoveIt2 配置文件（SRDF / kinematics / joint limits 归档参考，尚未迁移至 `UnifiedController`） |
 
 ---
 
@@ -97,16 +96,15 @@ ros2 launch unistackbot_bringup robot.launch.py robot:=g1 backend:=mujoco mode:=
 unistackbot_robots/
 ├── LICENSE
 ├── README.md
-├── unistackbot_description/
-│   ├── arms/
-│   │   ├── piper/                 # 7 轴单臂（urdf / meshes / mujoco）
-│   │   └── xarm7/                 # 单臂与双臂共用（urdf / meshes / mujoco）
-│   ├── mobile_manipulators/
-│   │   └── r1_pro/                # 24 轴轮式双臂（urdf / meshes / mujoco）
-│   ├── humanoids/
-│   │   └── g1/                    # 29 轴双足人形 Unitree G1（含 BSD-3-Clause LICENSE）
-│   └── launch/display.launch.py
-└── unistackbot_moveit_config/     # 历史 Piper MoveIt2 参考配置
+└── unistackbot_description/
+    ├── arms/
+    │   ├── piper/                 # 7 轴单臂（urdf / meshes / mujoco）
+    │   └── xarm7/                 # 单臂与双臂共用（urdf / meshes / mujoco）
+    ├── mobile_manipulators/
+    │   └── r1_pro/                # 24 轴轮式双臂（urdf / meshes / mujoco）
+    ├── humanoids/
+    │   └── g1/                    # 29 轴双足人形 Unitree G1（含 BSD-3-Clause LICENSE）
+    └── launch/display.launch.py
 ```
 
 ---
@@ -115,7 +113,7 @@ unistackbot_robots/
 
 | 仓库 | 定位 |
 |---|---|
-| [unistackbot_common](https://github.com/UniStackBot/unistackbot_common) | 零 ROS 实时基础组件与 ABI v5 控制算法契约 |
+| [unistackbot_common](https://github.com/UniStackBot/unistackbot_common) | 零 ROS 实时基础组件与 ABI v6 控制算法契约 |
 | [unistackbot_interfaces](https://github.com/UniStackBot/unistackbot_interfaces) | ROS 2 消息与服务定义 |
 | [unistackbot_hardware](https://github.com/UniStackBot/unistackbot_hardware) | 零 ROS 硬件总线、电机协议与安全状态机 |
 | [unistackbot_robots](https://github.com/UniStackBot/unistackbot_robots)（本仓） | 开源多形态机器人 URDF / MuJoCo 模型资产 |
