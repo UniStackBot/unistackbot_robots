@@ -43,20 +43,29 @@ jobs:
               if [[ $backend == ign ]]; then grep -q '<parameters>/tmp/controllers.yaml</parameters>' "$robot-$backend.urdf"; fi
             done
           done
-      - name: Load both xArm fixtures with native MuJoCo
+      - name: Load all five robot MJCF fixtures with native MuJoCo
         run: |
           source /opt/ros/humble/setup.bash
           source install/setup.bash
           export MUJOCO_LIB="$(ros2 pkg prefix mujoco_vendor)/opt/mujoco_vendor/lib/libmujoco.so"
-          export MODEL_DIR="$(ros2 pkg prefix --share unistackbot_description)/arms/xarm7/mujoco"
+          export SHARE="$(ros2 pkg prefix --share unistackbot_description)"
           python3 - <<'PYTHON'
           import ctypes as c
           import os
           mj = c.CDLL(os.environ["MUJOCO_LIB"])
           mj.mj_loadXML.restype = c.c_void_p
           mj.mj_deleteModel.argtypes = [c.c_void_p]
-          for name in ('xarm7', 'xarm7_dual'):
-              path = os.path.join(os.environ['MODEL_DIR'], name + '.xml')
+          share = os.environ["SHARE"]
+          fixtures = (
+              ("arms/piper/mujoco", "piper"),
+              ("arms/xarm7/mujoco", "xarm7"),
+              ("arms/xarm7/mujoco", "xarm7_dual"),
+              ("mobile_manipulators/r1_pro/mujoco", "r1_pro"),
+              ("humanoids/g1/mujoco", "g1"),
+              ("humanoids/g1/mujoco", "g1_freebase"),
+          )
+          for subdir, name in fixtures:
+              path = os.path.join(share, subdir, name + ".xml")
               error = c.create_string_buffer(2048)
               model = mj.mj_loadXML(os.fsencode(path), None, error, len(error))
               assert model and not error.value, (path, error.value)
