@@ -94,6 +94,11 @@ profiles:
         chassis_controller: package://unistackbot_builtin_plugins/config/external_default.yaml
         whole_body_controller: package://unistackbot_builtin_plugins/config/external_default.yaml
     external: package://unistackbot_builtin_plugins/config/external_default.yaml
+    swerve_chassis:
+      default: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
+      by_controller:
+        chassis_controller: package://unistackbot_chassis_plugins/config/r1_pro_chassis.yaml
+        whole_body_controller: package://unistackbot_builtin_plugins/config/external_default.yaml
 
 runtime:
   default_mode: single
