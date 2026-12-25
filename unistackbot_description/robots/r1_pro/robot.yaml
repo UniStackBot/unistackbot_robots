@@ -66,6 +66,14 @@ controllers:
   chassis_controller:
     groups:
       - chassis
+  upper_body_controller:
+    groups:
+      - left_arm
+      - right_arm
+      - torso
+    end_frames:
+      - left_arm_link7
+      - right_arm_link7
   whole_body_controller:
     groups:
       - left_arm
@@ -80,8 +88,21 @@ modes:
       - right_arm_controller
       - torso_controller
       - chassis_controller
+    inactive:
+      - whole_body_controller
   single:
     active:
+      - whole_body_controller
+    inactive:
+      - left_arm_controller
+      - right_arm_controller
+      - torso_controller
+      - chassis_controller
+  wheeled_manipulator:
+    active:
+      - upper_body_controller
+      - chassis_controller
+    inactive:
       - whole_body_controller
 
 profiles:
@@ -97,6 +118,12 @@ profiles:
     swerve_chassis:
       default: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
       by_controller:
+        chassis_controller: package://unistackbot_chassis_plugins/config/r1_pro_chassis.yaml
+        whole_body_controller: package://unistackbot_builtin_plugins/config/external_default.yaml
+    wbc_wheeled:
+      default: package://unistackbot_builtin_plugins/config/joint_position_default.yaml
+      by_controller:
+        upper_body_controller: package://unistackbot_wbc_plugins/config/r1_pro_upper_body.yaml
         chassis_controller: package://unistackbot_chassis_plugins/config/r1_pro_chassis.yaml
         whole_body_controller: package://unistackbot_builtin_plugins/config/external_default.yaml
 
